@@ -68,11 +68,8 @@ public class Application {
             case INSERT_MONEY -> insertMoney();
             case PURCHASE -> purchase();
             case CHECK_BALANCE -> checkBalance();
-            case GET_CHANGE -> System.out.println("Get Change - Not implemented yet");
-            case EXIT -> {
-                System.out.println("Thank you for using the Vending Machine. Goodbye!");
-                running = false;
-            }
+            case GET_CHANGE -> getChange();
+            case EXIT -> exit();
         }
     }
 
@@ -154,5 +151,25 @@ public class Application {
         } catch (NumberFormatException e) {
             System.out.println("Error: Invalid product number. Please enter a valid number.");
         }
+    }
+
+    private void getChange() {
+        double balance = vendingMachine.getBalance();
+        if (balance > 0) {
+            double change = vendingMachine.collectChange();
+            System.out.printf("Returning change: $%.2f%n", change);
+        } else {
+            System.out.println("No balance to return.");
+        }
+    }
+
+    private void exit() {
+        double balance = vendingMachine.getBalance();
+        if (balance > 0) {
+            double change = vendingMachine.collectChange();
+            System.out.printf("Returning your remaining balance: $%.2f%n", change);
+        }
+        System.out.println("Thank you for using the Vending Machine. Goodbye!");
+        running = false;
     }
 }

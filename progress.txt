@@ -1,0 +1,11 @@
+Iteration 1: Created Product enum with displayName and price fields (Cola, Diet Cola, Water, Orange Juice, Chips, Candy Bar, Gum). Also generated Maven wrapper for build system.
+Iteration 2: Created Slot class with Product reference, quantity tracking, isInStock() and decrementQuantity() methods.
+Iteration 3: Created PurchaseResult sealed interface with Success, InsufficientFunds, and OutOfStock record variants.
+Iteration 4: Created MenuOption enum with number and description fields and fromNumber() static lookup method.
+Iteration 5: Created VendingMachine class with balance management (insertMoney, getBalance, collectChange) methods.
+Iteration 6: Added inventory loading and getSlots() with defensive copy to VendingMachine.
+Iteration 7: Added purchase() method to VendingMachine returning PurchaseResult with stock and balance checks.
+Iteration 8: Created Application class with main(), Scanner setup, welcome banner, and main menu loop.
+Iteration 9: Added viewProducts handler with formatted table showing product number, name, price, and stock status.
+Iteration 10: Added insertMoney and checkBalance handlers with input validation.
+Iteration 11: Added purchase handler with pattern matching switch on PurchaseResult sealed interface.
