@@ -64,7 +64,7 @@ public class Application {
         }
 
         switch (option) {
-            case VIEW_PRODUCTS -> System.out.println("View Products - Not implemented yet");
+            case VIEW_PRODUCTS -> viewProducts();
             case INSERT_MONEY -> System.out.println("Insert Money - Not implemented yet");
             case PURCHASE -> System.out.println("Purchase - Not implemented yet");
             case CHECK_BALANCE -> System.out.println("Check Balance - Not implemented yet");
@@ -74,5 +74,27 @@ public class Application {
                 running = false;
             }
         }
+    }
+
+    private void viewProducts() {
+        System.out.println("\n╔════════════════════════════════════════════════════════════╗");
+        System.out.println("║                    AVAILABLE PRODUCTS                      ║");
+        System.out.println("╠════════════════════════════════════════════════════════════╣");
+        System.out.printf("║ %-6s ║ %-20s ║ %-10s ║ %-10s ║%n", "Number", "Product", "Price", "Stock");
+        System.out.println("╠════════════════════════════════════════════════════════════╣");
+
+        var slots = vendingMachine.getSlots();
+        for (int i = 0; i < slots.size(); i++) {
+            Slot slot = slots.get(i);
+            Product product = slot.getProduct();
+            String stockStatus = slot.isInStock() ? "In Stock" : "Out of Stock";
+            System.out.printf("║ %-6d ║ %-20s ║ $%-9.2f ║ %-10s ║%n",
+                    (i + 1),
+                    product.getDisplayName(),
+                    product.getPrice(),
+                    stockStatus);
+        }
+
+        System.out.println("╚════════════════════════════════════════════════════════════╝");
     }
 }
