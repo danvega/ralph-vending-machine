@@ -66,7 +66,7 @@ public class Application {
         switch (option) {
             case VIEW_PRODUCTS -> viewProducts();
             case INSERT_MONEY -> insertMoney();
-            case PURCHASE -> System.out.println("Purchase - Not implemented yet");
+            case PURCHASE -> purchase();
             case CHECK_BALANCE -> checkBalance();
             case GET_CHANGE -> System.out.println("Get Change - Not implemented yet");
             case EXIT -> {
@@ -118,5 +118,41 @@ public class Application {
 
     private void checkBalance() {
         System.out.printf("Your current balance: $%.2f%n", vendingMachine.getBalance());
+    }
+
+    private void purchase() {
+        System.out.print("Enter product number to purchase: ");
+        String input = scanner.nextLine().trim();
+
+        try {
+            int productNumber = Integer.parseInt(input);
+            var slots = vendingMachine.getSlots();
+            if (productNumber < 1 || productNumber > slots.size()) {
+                System.out.println("Error: Invalid product number.");
+                return;
+            }
+
+            Product selectedProduct = slots.get(productNumber - 1).getProduct();
+            PurchaseResult result = vendingMachine.purchase(selectedProduct);
+
+            switch (result) {
+                case PurchaseResult.Success(Product product, double changeReturned) -> {
+                    System.out.printf("Success! Dispensing %s.%n", product.getDisplayName());
+                    if (changeReturned > 0) {
+                        System.out.printf("Change returned: $%.2f%n", changeReturned);
+                    }
+                    System.out.printf("Remaining balance: $%.2f%n", vendingMachine.getBalance());
+                }
+                case PurchaseResult.InsufficientFunds(Product product, double amountNeeded) -> {
+                    System.out.printf("Insufficient funds! %s costs $%.2f. You need $%.2f more.%n",
+                            product.getDisplayName(), product.getPrice(), amountNeeded);
+                }
+                case PurchaseResult.OutOfStock(Product product) -> {
+                    System.out.printf("Sorry, %s is out of stock.%n", product.getDisplayName());
+                }
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Invalid product number. Please enter a valid number.");
+        }
     }
 }
