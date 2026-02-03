@@ -9,3 +9,5 @@ Iteration 8: Created Application class with main(), Scanner setup, welcome banne
 Iteration 9: Added viewProducts handler with formatted table showing product number, name, price, and stock status.
 Iteration 10: Added insertMoney and checkBalance handlers with input validation.
 Iteration 11: Added purchase handler with pattern matching switch on PurchaseResult sealed interface.
+Iteration 12: Added getChange handler and exit flow with Scanner cleanup.
+Iteration 13: Verified full application flow end-to-end. Compilation and all tests pass successfully. Test coverage includes VendingMachineTest (initial state, money insertion, change collection, successful purchases, insufficient funds, out of stock scenarios, multiple purchases), SlotTest (quantity decrement edge cases, stock status), and MenuOptionTest (fromNumber lookup validation). Application is complete and ready for use.
