@@ -42,4 +42,27 @@ public class VendingMachine {
         balance = 0.0;
         return change;
     }
+
+    public PurchaseResult purchase(Product product) {
+        // Find the slot for the requested product
+        Slot slot = slots.stream()
+                .filter(s -> s.getProduct() == product)
+                .findFirst()
+                .orElse(null);
+
+        if (slot == null || !slot.isInStock()) {
+            return new PurchaseResult.OutOfStock(product);
+        }
+
+        double price = product.getPrice();
+        if (balance < price) {
+            double amountNeeded = price - balance;
+            return new PurchaseResult.InsufficientFunds(product, amountNeeded);
+        }
+
+        // Process the purchase
+        slot.decrementQuantity();
+        balance -= price;
+        return new PurchaseResult.Success(product, balance);
+    }
 }
