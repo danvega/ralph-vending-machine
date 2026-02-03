@@ -65,9 +65,9 @@ public class Application {
 
         switch (option) {
             case VIEW_PRODUCTS -> viewProducts();
-            case INSERT_MONEY -> System.out.println("Insert Money - Not implemented yet");
+            case INSERT_MONEY -> insertMoney();
             case PURCHASE -> System.out.println("Purchase - Not implemented yet");
-            case CHECK_BALANCE -> System.out.println("Check Balance - Not implemented yet");
+            case CHECK_BALANCE -> checkBalance();
             case GET_CHANGE -> System.out.println("Get Change - Not implemented yet");
             case EXIT -> {
                 System.out.println("Thank you for using the Vending Machine. Goodbye!");
@@ -96,5 +96,27 @@ public class Application {
         }
 
         System.out.println("╚════════════════════════════════════════════════════════════╝");
+    }
+
+    private void insertMoney() {
+        System.out.print("Enter amount to insert: $");
+        String input = scanner.nextLine().trim();
+
+        try {
+            double amount = Double.parseDouble(input);
+            if (amount <= 0) {
+                System.out.println("Error: Amount must be greater than zero.");
+                return;
+            }
+            vendingMachine.insertMoney(amount);
+            System.out.printf("Successfully inserted $%.2f. Current balance: $%.2f%n",
+                    amount, vendingMachine.getBalance());
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Invalid amount. Please enter a valid number.");
+        }
+    }
+
+    private void checkBalance() {
+        System.out.printf("Your current balance: $%.2f%n", vendingMachine.getBalance());
     }
 }
