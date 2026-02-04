@@ -324,4 +324,51 @@ class VendingMachineTest {
         assertThat(machine.purchase(Product.GUM)).isInstanceOf(PurchaseResult.Success.class);
         assertThat(machine.purchase(Product.GUM)).isInstanceOf(PurchaseResult.InsufficientFunds.class);
     }
+
+    @Test
+    @DisplayName("Purchase fails after collectChange resets the balance")
+    void purchase_afterCollectChange_returnsInsufficientFunds() {
+        // Given
+        machine.insertMoney(5.00);
+        machine.collectChange();
+
+        // When
+        PurchaseResult result = machine.purchase(Product.GUM);
+
+        // Then
+        assertThat(result).isInstanceOf(PurchaseResult.InsufficientFunds.class);
+    }
+
+    @Test
+    @DisplayName("Depleting one product does not affect purchasing a different product")
+    void purchase_oneProductDepleted_otherProductStillAvailable() {
+        // Given
+        machine.insertMoney(200.00);
+        for (int i = 0; i < 10; i++) {
+            machine.purchase(Product.CHIPS);
+        }
+        assertThat(machine.purchase(Product.CHIPS)).isInstanceOf(PurchaseResult.OutOfStock.class);
+
+        // When
+        PurchaseResult result = machine.purchase(Product.WATER);
+
+        // Then
+        assertThat(result).isInstanceOf(PurchaseResult.Success.class);
+    }
+
+    @Test
+    @DisplayName("Can insert more money after a purchase and buy again")
+    void purchase_insertMoreMoneyAfterPurchase_succeeds() {
+        // Given
+        machine.insertMoney(1.00);
+        machine.purchase(Product.GUM); // $0.75, leaves $0.25
+
+        // When
+        machine.insertMoney(1.00); // now $1.25
+        PurchaseResult result = machine.purchase(Product.CHIPS); // $1.25
+
+        // Then
+        assertThat(result).isInstanceOf(PurchaseResult.Success.class);
+        assertThat(machine.getBalance()).isCloseTo(0.0, within(0.001));
+    }
 }

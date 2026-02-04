@@ -47,4 +47,16 @@ class SlotTest {
         // Then
         assertThat(inStock).isFalse();
     }
+
+    @Test
+    @DisplayName("Slot with negative initial quantity reports not in stock and decrement is a no-op")
+    void constructor_withNegativeQuantity_treatedAsOutOfStock() {
+        // Given
+        var slot = new Slot(Product.COLA, -5);
+
+        // When / Then
+        assertThat(slot.isInStock()).isFalse();
+        slot.decrementQuantity();
+        assertThat(slot.getQuantity()).isEqualTo(-5);
+    }
 }
